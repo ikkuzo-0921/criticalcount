@@ -42,7 +42,7 @@ const CCCounter = (() => {
     status.textContent='集計中…';
     try{if(recording)await recording;const result=await serial(async()=>{await flush();return rpc('cc_get_counts',{});});
       const value=String(result?.[kind]??'');if(!/^\d+$/.test(value))throw new Error('invalid count');
-      if(!box.isConnected)return;panel.innerHTML=renderSegments(value);status.textContent='';
+      if(!box.isConnected)return;panel.innerHTML=renderSegments(value.padStart(4,'0'));status.textContent='';
     }catch(e){if(!box.isConnected)return;panel.innerHTML=renderSegments('----');status.textContent='集計を取得できません（通信状況をご確認ください）';}
   }
   function refreshVisible(){if(visible?.box.isConnected)update(visible);else if(configured())serial(flush).catch(()=>{});}
